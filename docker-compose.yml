@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: vanderpao-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: vanderpao
+      MYSQL_USER: vanderpao
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-vanderpao_local}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_local}
+    ports:
+      - "3306:3306"
+    volumes:
+      - vanderpao_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root_local}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  vanderpao_mysql:

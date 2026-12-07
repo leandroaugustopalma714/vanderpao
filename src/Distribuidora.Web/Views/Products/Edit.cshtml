@@ -1,0 +1,10 @@
+@model SaveProductViewModel
+@{ ViewData["Title"] = "Editar produto"; }
+<section class="form-panel"><p class="eyebrow">CATÁLOGO</p><h1>Editar produto</h1>
+<form asp-action="Edit" method="post"><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="row g-3"><div class="col-md-4"><label asp-for="Code" class="form-label"></label><input asp-for="Code" class="form-control"/><span asp-validation-for="Code" class="text-danger"></span></div><div class="col-md-8"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control"/><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="GroupName" class="form-label"></label><input asp-for="GroupName" class="form-control"/></div><div class="col-md-6"><label asp-for="Unit" class="form-label"></label><input asp-for="Unit" class="form-control"/><span asp-validation-for="Unit" class="text-danger"></span></div>
+<div class="col-md-4"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" type="number" min="0" step="0.01"/></div><div class="col-md-4"><label asp-for="AvailableStock" class="form-label"></label><input asp-for="AvailableStock" class="form-control" type="number" min="0" step="1"/></div><div class="col-md-4"><label asp-for="ExpirationDate" class="form-label"></label><input asp-for="ExpirationDate" class="form-control" type="date"/></div>
+<div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div></div>
+<div class="d-flex gap-2 mt-4"><button class="button button-primary" type="submit">Salvar alterações</button><a class="button button-secondary" asp-action="Index">Cancelar</a></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

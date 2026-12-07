@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Distribuidora.Mobile.MainPage"
+             Title="Catálogo"
+             BackgroundColor="#F6F4ED">
+    <ContentPage.ToolbarItems><ToolbarItem Text="Sair" Clicked="OnLogoutClicked"/></ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,Auto,Auto,190,*" Padding="22,18" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="7">
+            <Label Text="VANDERPÃO" FontSize="13" FontAttributes="Bold" CharacterSpacing="2" TextColor="#BD512F"/>
+            <Label Text="Catálogo de produtos" FontSize="28" FontAttributes="Bold" TextColor="#27251F"/>
+            <Label Text="Consulte os produtos e preços sincronizados com a distribuidora." FontSize="14" TextColor="#79766E"/>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="SyncStatusLabel" Text="Carregando catálogo local…" FontSize="13" TextColor="#79766E"/>
+                <Label x:Name="SyncDateLabel" Text="" FontSize="11" TextColor="#99958B"/>
+            </VerticalStackLayout>
+            <Button x:Name="SyncButton" Grid.Column="1" Text="Sincronizar" Clicked="OnSyncClicked"
+                    BackgroundColor="#BD512F" TextColor="White" CornerRadius="10" Padding="16,10"/>
+            <Button Grid.Column="2" Text="Novo ciclo" Clicked="OnStartCycleClicked"
+                    BackgroundColor="#39483B" TextColor="White" CornerRadius="10" Padding="14,10"/>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto"><Label Text="Meus ciclos de atendimento" FontSize="19" FontAttributes="Bold" TextColor="#27251F" VerticalOptions="Center"/><Button Grid.Column="1" Text="Novo cliente" Clicked="OnCreateCustomerClicked" BackgroundColor="Transparent" TextColor="#8F3A25"/></Grid>
+
+        <CollectionView x:Name="CycleList" Grid.Row="3" ItemsSource="{Binding Cycles}" SelectionMode="Single" SelectionChanged="OnCycleSelected">
+            <CollectionView.EmptyView><Label Text="Nenhum rascunho. Toque em Novo ciclo para carregar sua rota." HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="#79766E"/></CollectionView.EmptyView>
+            <CollectionView.ItemTemplate><DataTemplate><Border Stroke="#E9E5DC" StrokeThickness="1" BackgroundColor="#FFFEFA" Padding="12" Margin="0,0,0,8"><Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape><Grid ColumnDefinitions="*,Auto"><VerticalStackLayout Spacing="3"><Label Text="{Binding Status}" FontAttributes="Bold" TextColor="#27251F"/><Label Text="{Binding CreatedAtUtc, StringFormat='Iniciado em {0:dd/MM HH:mm}'}" FontSize="12" TextColor="#79766E"/></VerticalStackLayout><Label Grid.Column="1" Text="Abrir ›" VerticalOptions="Center" TextColor="#8F3A25"/></Grid></Border></DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <CollectionView x:Name="ProductList" Grid.Row="4" ItemsSource="{Binding Products}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24" Spacing="8" VerticalOptions="Center">
+                    <Label Text="Catálogo vazio" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#27251F"/>
+                    <Label Text="Conecte à API e toque em Sincronizar para baixar os produtos." FontSize="13" HorizontalTextAlignment="Center" TextColor="#79766E"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#E9E5DC" StrokeThickness="1" BackgroundColor="#FFFEFA" Padding="16" Margin="0,0,0,12">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14"/></Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="5">
+                            <Label Grid.Row="0" Text="{Binding Name}" FontSize="17" FontAttributes="Bold" TextColor="#27251F"/>
+                            <Label Grid.Row="1" Text="{Binding GroupName}" FontSize="12" TextColor="#79766E"/>
+                            <Label Grid.Row="2" Text="{Binding AvailableStock, StringFormat='Estoque: {0}'}" FontSize="12" TextColor="#79766E"/>
+                            <Label Grid.Row="3" Text="{Binding ExpirationDate, StringFormat='Validade: {0:dd/MM/yyyy}'}" FontSize="12" TextColor="#79766E"/>
+                            <VerticalStackLayout Grid.Column="1" Grid.RowSpan="4" VerticalOptions="Center" Spacing="4">
+                                <Label Text="{Binding Price, StringFormat='R$ {0:F2}'}" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="End" TextColor="#8F3A25"/>
+                                <Label Text="{Binding Unit}" FontSize="11" HorizontalTextAlignment="End" TextColor="#79766E"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

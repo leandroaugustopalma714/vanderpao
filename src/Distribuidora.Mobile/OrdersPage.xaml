@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Distribuidora.Mobile.OrdersPage"
+             Title="Ciclo de atendimento"
+             BackgroundColor="#F6F4ED">
+    <ContentPage.ToolbarItems><ToolbarItem Text="Pausar" Clicked="OnPauseClicked"/></ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="20" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="3"><Label x:Name="StatusLabel" Text="Em andamento" FontSize="12" TextColor="#BD512F" FontAttributes="Bold"/><Label x:Name="ProgressLabel" FontSize="14" TextColor="#79766E"/></VerticalStackLayout>
+        <Border Grid.Row="1" Stroke="#E9E5DC" StrokeThickness="1" BackgroundColor="#FFFEFA" Padding="16"><Border.StrokeShape><RoundRectangle CornerRadius="14"/></Border.StrokeShape><VerticalStackLayout Spacing="5"><Label Text="Próxima visita" FontSize="12" TextColor="#79766E"/><Label x:Name="NextCustomerLabel" Text="" FontSize="21" FontAttributes="Bold" TextColor="#27251F"/><Button x:Name="OrderButton" Text="Registrar pedido" Clicked="OnAddOrderClicked" BackgroundColor="#BD512F" TextColor="White" CornerRadius="9"/><Button x:Name="HistoryButton" Text="Ver histórico" Clicked="OnHistoryClicked" BackgroundColor="Transparent" TextColor="#39483B"/><Button x:Name="SkipButton" Text="Pular cliente" Clicked="OnSkipClicked" BackgroundColor="Transparent" TextColor="#8F3A25"/></VerticalStackLayout></Border>
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto"><Label Text="Rota deste ciclo" FontSize="18" FontAttributes="Bold" TextColor="#27251F"/><Button x:Name="SendButton" Grid.Column="1" Text="Enviar" Clicked="OnSendClicked" IsEnabled="False" BackgroundColor="#39483B" TextColor="White" CornerRadius="9" Padding="18,8"/></Grid>
+        <Label x:Name="ResultLabel" Grid.Row="3" IsVisible="False" FontSize="12" TextColor="#39483B"/>
+        <CollectionView x:Name="VisitList" Grid.Row="4" ItemsSource="{Binding Visits}" SelectionMode="None">
+            <CollectionView.ItemTemplate><DataTemplate><Border Stroke="#E9E5DC" StrokeThickness="1" BackgroundColor="#FFFEFA" Padding="12" Margin="0,0,0,8"><Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape><Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10"><Label Grid.RowSpan="2" Text="{Binding VisitOrder}" FontSize="18" FontAttributes="Bold" TextColor="#BD512F" VerticalOptions="Center"/><VerticalStackLayout Grid.Column="1" Spacing="3"><Label Text="{Binding CustomerName}" FontAttributes="Bold" TextColor="#27251F"/><Label Text="{Binding Status}" FontSize="12" TextColor="#79766E"/></VerticalStackLayout><Button Grid.Column="2" Grid.RowSpan="2" Text="Editar" Clicked="OnEditOrderClicked" BackgroundColor="Transparent" TextColor="#8F3A25" VerticalOptions="Center"/></Grid></Border></DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

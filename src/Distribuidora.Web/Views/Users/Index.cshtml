@@ -1,0 +1,9 @@
+@model IReadOnlyList<UserDto>
+@{ ViewData["Title"] = "Vendedores"; }
+<div class="section-heading mb-4"><div><p class="eyebrow">EQUIPE E CARTEIRAS</p><h1>Vendedores</h1></div><a class="button button-primary" asp-action="Create">+ Cadastrar vendedor</a></div>
+<section class="content-panel">
+    @if (Model.Count == 0) { <p class="empty-state">Nenhum vendedor cadastrado.</p> }
+    else { <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Nome</th><th>Login</th><th>Situação</th><th></th></tr></thead><tbody>
+    @foreach (var seller in Model) { <tr><td><strong>@seller.Name</strong></td><td>@seller.Login</td><td><span class="status-tag @(seller.Active ? "status-active" : "status-inactive")">@(seller.Active ? "Ativo" : "Inativo")</span></td><td class="text-end"><form asp-action="ToggleActive" asp-route-id="@seller.Id" method="post"><input type="hidden" name="active" value="@(!seller.Active)"/><button class="btn btn-sm btn-outline-secondary" type="submit">@(seller.Active ? "Desativar" : "Ativar")</button></form></td></tr> }
+    </tbody></table></div> }
+</section>

@@ -1,0 +1,38 @@
+@model ManageRouteViewModel
+@{ ViewData["Title"] = "Rotas"; }
+<div class="section-heading mb-4"><div><p class="eyebrow">CARTEIRAS E VISITAS</p><h1>Rotas</h1></div></div>
+<section class="content-panel mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-6"><label class="form-label" for="sellerId">Vendedor</label><select id="sellerId" name="sellerId" class="form-select"><option value="0">Selecione</option>@foreach (var seller in Model.Sellers.Where(item => item.Active)) { <option value="@seller.Id" selected="@(seller.Id == Model.SellerId)">@seller.Name</option> }</select></div>
+        <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Carregar carteira</button></div>
+    </form>
+</section>
+@if (Model.SellerId > 0)
+{
+    <section class="content-panel mb-4">
+        <h2 class="h4">Sequência vigente</h2>
+        @if (Model.CurrentVisits.Count == 0) { <p class="empty-state">A carteira não possui clientes ativos.</p> }
+        else { <div class="table-responsive"><table class="table"><thead><tr><th>Ordem</th><th>Código de visita</th><th>Cliente</th></tr></thead><tbody>@foreach (var visit in Model.CurrentVisits.OrderBy(item => item.VisitOrder)) { <tr><td>@visit.VisitOrder</td><td>@visit.VisitCode</td><td>@visit.CustomerName</td></tr> }</tbody></table></div> }
+    </section>
+    @if (Model.Entries.Count > 0)
+    {
+        <section class="form-panel mb-4">
+            <h2 class="h4">Programar nova sequência</h2>
+            <p class="text-muted">A mudança precisa começar com pelo menos 24 horas de antecedência. Ciclos já iniciados conservam sua rota.</p>
+            <form asp-action="Schedule" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input asp-for="SellerId" type="hidden" />
+                <div class="mb-3"><label asp-for="EffectiveAtLocal" class="form-label"></label><input asp-for="EffectiveAtLocal" class="form-control" type="datetime-local"/><span asp-validation-for="EffectiveAtLocal" class="text-danger"></span></div>
+                <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Cliente</th><th>Código de visita</th><th>Nova ordem</th></tr></thead><tbody>
+                @for (var i = 0; i < Model.Entries.Count; i++) { <tr><td>@Model.Entries[i].CustomerName<input asp-for="Entries[i].CustomerId" type="hidden"/><input asp-for="Entries[i].CustomerName" type="hidden"/></td><td><input asp-for="Entries[i].VisitCode" class="form-control" type="number" min="1"/><span asp-validation-for="Entries[i].VisitCode" class="text-danger"></span></td><td><input asp-for="Entries[i].VisitOrder" class="form-control" type="number" min="1"/><span asp-validation-for="Entries[i].VisitOrder" class="text-danger"></span></td></tr> }
+                </tbody></table></div>
+                <button class="button button-primary" type="submit">Programar rota</button>
+            </form>
+        </section>
+    }
+    <section class="content-panel">
+        <h2 class="h4">Alterações programadas</h2>
+        @if (Model.Plans.Count == 0) { <p class="text-muted">Nenhuma alteração programada.</p> }
+        else { <div class="table-responsive"><table class="table"><thead><tr><th>Vigência</th><th>Clientes</th><th>Sequência</th></tr></thead><tbody>@foreach (var plan in Model.Plans) { <tr><td>@plan.EffectiveAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@plan.Visits.Count</td><td>@string.Join(" → ", plan.Visits.OrderBy(item => item.VisitOrder).Select(item => item.CustomerName))</td></tr> }</tbody></table></div> }
+    </section>
+}

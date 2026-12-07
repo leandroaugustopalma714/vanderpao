@@ -1,0 +1,14 @@
+@model IReadOnlyList<ProductDto>
+@{ ViewData["Title"] = "Produtos"; }
+<div class="section-heading mb-4"><div><p class="eyebrow">ESTOQUE E CATÁLOGO</p><h1>Produtos</h1></div><a class="button button-primary" asp-action="Create">+ Cadastrar produto</a></div>
+<section class="content-panel">
+    <form method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-sm-5"><label class="form-label" for="validity">Validade</label><select id="validity" name="validity" class="form-select"><option value="all" selected="@(ViewBag.Validity == "all")">Todos os produtos</option><option value="soon" selected="@(ViewBag.Validity == "soon")">Próximos do vencimento</option><option value="expired" selected="@(ViewBag.Validity == "expired")">Vencidos</option></select></div>
+        <div class="col-sm-3"><label class="form-label" for="days">Dias à frente</label><select id="days" name="days" class="form-select"><option value="7" selected="@((int)ViewBag.Days == 7)">7 dias</option><option value="15" selected="@((int)ViewBag.Days == 15)">15 dias</option><option value="30" selected="@((int)ViewBag.Days == 30)">30 dias</option></select></div>
+        <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Filtrar</button></div>
+    </form>
+    @if (Model.Count == 0) { <p class="empty-state">Nenhum produto encontrado.</p> }
+    else { <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Produto</th><th>Grupo</th><th>Unidade</th><th>Preço</th><th>Estoque</th><th>Validade</th><th>Status</th><th></th></tr></thead><tbody>
+    @foreach (var product in Model) { var expired = product.ExpirationDate < DateOnly.FromDateTime(DateTime.Today); <tr><td><strong>@product.Name</strong><small class="d-block text-muted">@product.Code</small></td><td>@(product.GroupName ?? "—")</td><td>@product.Unit</td><td>@product.Price.ToString("C")</td><td>@product.AvailableStock</td><td><span class="status-tag @(expired ? "status-inactive" : "status-active")">@product.ExpirationDate.ToString("dd/MM/yyyy")@(expired ? " · Vencido" : "")</span></td><td><span class="status-tag @(product.Active ? "status-active" : "status-inactive")">@(product.Active ? "Ativo" : "Inativo")</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@product.Id">Editar</a> <form class="d-inline" asp-action="ToggleActive" asp-route-id="@product.Id" method="post"><input type="hidden" name="active" value="@(!product.Active)"/><button class="btn btn-sm btn-outline-secondary" type="submit">@(product.Active ? "Desativar" : "Ativar")</button></form></td></tr> }
+    </tbody></table></div> }
+</section>

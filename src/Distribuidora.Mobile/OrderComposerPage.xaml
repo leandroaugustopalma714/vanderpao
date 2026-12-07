@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Distribuidora.Mobile.OrderComposerPage"
+             Title="Pedido do cliente"
+             BackgroundColor="#F6F4ED">
+    <ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+        <Label x:Name="CustomerLabel" FontSize="24" FontAttributes="Bold" TextColor="#27251F"/>
+        <Label Text="Catálogo sincronizado" FontSize="13" TextColor="#79766E"/>
+        <Picker x:Name="GroupPicker" Title="Categoria" SelectedIndexChanged="OnGroupChanged"/>
+        <Picker x:Name="ProductPicker" Title="Produto" ItemDisplayBinding="{Binding Name}" SelectedIndexChanged="OnProductChanged"/>
+        <Grid ColumnDefinitions="*,Auto,Auto" VerticalOptions="Center"><Label x:Name="SelectedProductPrice" Text="Selecione um produto" VerticalOptions="Center" TextColor="#79766E"/><Stepper x:Name="QuantityStepper" Grid.Column="1" Minimum="1" Maximum="999" Value="1" Increment="1"/><Button Grid.Column="2" Text="Adicionar" Clicked="OnAddItemClicked" BackgroundColor="#BD512F" TextColor="White" CornerRadius="9"/></Grid>
+        <Label Text="Itens do pedido" FontSize="17" FontAttributes="Bold" TextColor="#27251F"/>
+        <CollectionView x:Name="CartList" ItemsSource="{Binding Cart}" HeightRequest="170" SelectionMode="None"><CollectionView.EmptyView><Label Text="Nenhum produto adicionado." TextColor="#79766E" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/></CollectionView.EmptyView><CollectionView.ItemTemplate><DataTemplate><Grid ColumnDefinitions="*,Auto,Auto" Padding="4"><VerticalStackLayout><Label Text="{Binding ProductName}" FontAttributes="Bold" TextColor="#27251F"/><Label Text="{Binding UnitPrice, StringFormat='R$ {0:F2}'}" FontSize="12" TextColor="#79766E"/></VerticalStackLayout><Label Grid.Column="1" Text="{Binding Quantity, StringFormat='× {0}'}" VerticalOptions="Center"/><Button Grid.Column="2" Text="Remover" Clicked="OnRemoveItemClicked" BackgroundColor="Transparent" TextColor="#A33B28"/></Grid></DataTemplate></CollectionView.ItemTemplate></CollectionView>
+        <Picker x:Name="ConditionPicker" Title="Condição de pagamento" SelectedIndexChanged="OnConditionChanged"/>
+        <Grid x:Name="PaymentPickers" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="6"><Label x:Name="Method1Label" Grid.Row="0" Text="Parcela 1" VerticalOptions="Center"/><Picker x:Name="Method1Picker" Grid.Row="0" Grid.Column="1" Title="Forma de pagamento" ItemDisplayBinding="{Binding Name}" SelectedIndexChanged="OnMethodChanged"/><Label x:Name="Method2Label" Grid.Row="1" Text="Parcela 2" VerticalOptions="Center"/><Picker x:Name="Method2Picker" Grid.Row="1" Grid.Column="1" Title="Forma de pagamento" ItemDisplayBinding="{Binding Name}" SelectedIndexChanged="OnMethodChanged"/><Label x:Name="Method3Label" Grid.Row="2" Text="Parcela 3" VerticalOptions="Center"/><Picker x:Name="Method3Picker" Grid.Row="2" Grid.Column="1" Title="Forma de pagamento" ItemDisplayBinding="{Binding Name}" SelectedIndexChanged="OnMethodChanged"/></Grid>
+        <Label x:Name="TotalLabel" FontSize="18" FontAttributes="Bold" TextColor="#8F3A25"/>
+        <Label x:Name="PreviewLabel" FontSize="12" TextColor="#79766E"/>
+        <Label x:Name="ErrorLabel" TextColor="#A33B28" FontSize="13"/>
+        <Button x:Name="SaveOrderButton" Text="Salvar no rascunho" Clicked="OnSaveOrderClicked" BackgroundColor="#39483B" TextColor="White" CornerRadius="10"/>
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

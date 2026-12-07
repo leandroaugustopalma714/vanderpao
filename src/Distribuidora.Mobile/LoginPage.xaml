@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Distribuidora.Mobile.LoginPage"
+             Title="Entrar"
+             BackgroundColor="#F6F4ED">
+    <ScrollView>
+        <VerticalStackLayout Padding="26" Spacing="16" VerticalOptions="Center">
+            <Label Text="VANDERPÃO" FontSize="14" FontAttributes="Bold" CharacterSpacing="2" TextColor="#BD512F"/>
+            <Label Text="Acesse sua rota" FontSize="30" FontAttributes="Bold" TextColor="#27251F"/>
+            <Label Text="Entre com as credenciais fornecidas pela loja." FontSize="14" TextColor="#79766E"/>
+            <Label Text="Endereço da API" FontSize="13" TextColor="#27251F"/>
+            <Entry x:Name="ServerUrlEntry" Keyboard="Url" Placeholder="http://192.168.0.10:5080/" TextColor="#27251F" BackgroundColor="White"/>
+            <Label Text="Emulador Android: use 10.0.2.2. Em aparelho físico, informe o IP da máquina na rede Wi-Fi." FontSize="11" TextColor="#79766E"/>
+            <Entry x:Name="LoginEntry" Placeholder="Login" Keyboard="Email" ReturnType="Next" TextColor="#27251F" BackgroundColor="White"/>
+            <Entry x:Name="PasswordEntry" Placeholder="Senha" IsPassword="True" ReturnType="Done" Completed="OnLoginClicked" TextColor="#27251F" BackgroundColor="White"/>
+            <Label x:Name="StatusLabel" Text="" FontSize="13" TextColor="#A33B28"/>
+            <Button x:Name="LoginButton" Text="Entrar" Clicked="OnLoginClicked" BackgroundColor="#BD512F" TextColor="White" CornerRadius="10" Padding="16,12"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

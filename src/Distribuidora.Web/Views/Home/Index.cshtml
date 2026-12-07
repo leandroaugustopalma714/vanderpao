@@ -1,0 +1,31 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Painel";
+}
+
+<section class="hero-panel">
+    <p class="eyebrow">DISTRIBUIDORA · PAINEL WEB</p>
+    <h1>Bom dia. Vamos organizar as entregas?</h1>
+    <p>Produtos, clientes e operação em um só lugar.</p>
+    <div class="connection-pill @(Model.ApiAvailable ? "online" : "offline")">
+        <span></span> API @(Model.ApiAvailable ? "conectada" : "indisponível")
+    </div>
+</section>
+
+@if (Model.Message is not null) { <div class="alert alert-warning mt-4">@Model.Message</div> }
+
+<section class="metric-grid" aria-label="Resumo">
+    <article class="metric-card"><span>Produtos cadastrados</span><strong>@Model.ProductCount</strong><a asp-controller="Products" asp-action="Index">Ver catálogo →</a></article>
+    <article class="metric-card"><span>Clientes</span><strong>@Model.CustomerCount</strong><a asp-controller="Customers" asp-action="Index">Ver clientes →</a></article>
+    <article class="metric-card"><span>Estoque baixo</span><strong>@Model.LowStockCount</strong><small>Até 5 unidades disponíveis</small></article>
+</section>
+
+<section class="content-panel mt-4">
+    <div class="section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Produtos recentes</h2></div><a class="button button-secondary" asp-controller="Products" asp-action="Create">+ Novo produto</a></div>
+    @if (Model.Products.Count == 0) { <p class="empty-state">Nenhum produto cadastrado ainda.</p> }
+    else {
+        <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Produto</th><th>Grupo</th><th>Unidade</th><th>Preço</th><th>Estoque</th><th>Situação</th></tr></thead><tbody>
+        @foreach (var product in Model.Products.Take(6)) { <tr><td><strong>@product.Name</strong><small class="d-block text-muted">@product.Code</small></td><td>@(product.GroupName ?? "—")</td><td>@product.Unit</td><td>@product.Price.ToString("C")</td><td>@product.AvailableStock</td><td><span class="status-tag @(product.Active ? "status-active" : "status-inactive")">@(product.Active ? "Ativo" : "Inativo")</span></td></tr> }
+        </tbody></table></div>
+    }
+</section>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Distribuidora.Mobile.CreateCustomerPage"
+             Title="Novo cliente"
+             BackgroundColor="#F6F4ED">
+    <ScrollView><VerticalStackLayout Padding="22" Spacing="12">
+        <Label Text="Cadastrar cliente" FontSize="27" FontAttributes="Bold" TextColor="#27251F"/>
+        <Label Text="É necessária conexão com a API. O novo cliente será adicionado ao final da rota e ficará disponível após 24 horas." FontSize="13" TextColor="#79766E"/>
+        <Entry x:Name="LegalNameEntry" Placeholder="Razão social ou nome (obrigatório)"/>
+        <Entry x:Name="TradeNameEntry" Placeholder="Nome fantasia"/>
+        <Entry x:Name="TaxIdEntry" Placeholder="CNPJ ou documento" Keyboard="Numeric"/>
+        <Entry x:Name="PhoneEntry" Placeholder="Telefone" Keyboard="Telephone"/>
+        <Entry x:Name="EmailEntry" Placeholder="E-mail" Keyboard="Email"/>
+        <Entry x:Name="StreetEntry" Placeholder="Rua"/>
+        <Entry x:Name="NumberEntry" Placeholder="Número"/>
+        <Entry x:Name="NeighborhoodEntry" Placeholder="Bairro"/>
+        <Entry x:Name="PostalCodeEntry" Placeholder="CEP" Keyboard="Numeric"/>
+        <Grid ColumnDefinitions="*,Auto"><Entry x:Name="CityEntry" Placeholder="Cidade"/><Entry x:Name="StateEntry" Grid.Column="1" Placeholder="UF" MaxLength="2" WidthRequest="70"/></Grid>
+        <Label x:Name="StatusLabel" Text="" TextColor="#A33B28"/>
+        <Button x:Name="SaveButton" Text="Cadastrar" Clicked="OnSaveClicked" BackgroundColor="#BD512F" TextColor="White" CornerRadius="10"/>
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

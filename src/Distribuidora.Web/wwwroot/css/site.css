@@ -1,0 +1,33 @@
+:root {
+  --ink: #27251f; --muted: #79766e; --cream: #f6f4ed; --paper: #fffefa;
+  --orange: #bd512f; --orange-dark: #8f3a25; --line: #e9e5dc; --green: #40624d;
+}
+html { font-size: 14px; min-height: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Segoe UI", sans-serif; }
+.topbar { background: #28251f; min-height: 72px; }
+.brand { font-weight: 800; letter-spacing: .08em; display: flex; align-items: center; gap: 10px; }
+.brand small { color: #c6b9a4; font-size: .62rem; letter-spacing: .15em; align-self: flex-end; margin: 0 0 4px -6px; }
+.brand-mark { width: 34px; height: 34px; background: var(--orange); border-radius: 10px; display: grid; place-items: center; color: white; font-family: Georgia, serif; font-size: 1.3rem; }
+.navbar .nav-link { color: #e8e3d9; padding-inline: 16px !important; }
+.navbar .nav-link:hover { color: #fff; }
+.page-shell { max-width: 1120px; min-height: calc(100vh - 140px); padding-top: 36px; padding-bottom: 56px; }
+.hero-panel { background: #ece4d5; border-radius: 18px; padding: 38px 42px; position: relative; overflow: hidden; }
+.hero-panel:after { content: "V"; position: absolute; right: 54px; top: -78px; font: 300px Georgia,serif; color: rgba(189,81,47,.07); }
+.eyebrow { font-size: .7rem; letter-spacing: .15em; font-weight: 700; color: var(--orange-dark); margin-bottom: 9px; }
+.hero-panel h1 { font-family: Georgia,serif; font-size: clamp(1.8rem,3vw,2.7rem); max-width: 600px; margin: 0 0 10px; }
+.hero-panel > p:not(.eyebrow) { color: var(--muted); margin-bottom: 18px; }
+.connection-pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 50px; padding: 7px 12px; background: rgba(255,255,255,.65); font-size: .8rem; position: relative; z-index: 1; }
+.connection-pill span { width: 8px; height: 8px; border-radius: 50%; background: #aaa; }
+.connection-pill.online span { background: #4c8a5d; }.connection-pill.offline span { background: #bd512f; }
+.metric-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 20px; }
+.metric-card,.content-panel,.form-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.metric-card { padding: 21px 23px; display: flex; flex-direction: column; gap: 6px; }
+.metric-card span,.metric-card small { color: var(--muted); font-size: .82rem; }.metric-card strong { font: 2.2rem Georgia,serif; }.metric-card a { font-size: .82rem; color: var(--orange-dark); text-decoration: none; margin-top: 3px; }
+.content-panel { padding: 24px; }.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }.section-heading h2 { font: 1.65rem Georgia,serif; margin: 0; }.section-heading .eyebrow { margin: 0 0 4px; }
+.table { --bs-table-bg: transparent; margin-bottom: 0; }.table thead th { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; border-bottom-color: var(--line); }.table td { border-bottom-color: var(--line); padding-block: 14px; }
+.status-tag { font-size: .72rem; border-radius: 30px; padding: 5px 9px; }.status-active { background: #e2efe5; color: #40624d; }.status-inactive { background: #eeeae4; color: #6f6b63; }
+.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; border-radius: 8px; padding: 10px 15px; font-weight: 600; }
+.button-primary { background: var(--orange); color: white; }.button-primary:hover { background: var(--orange-dark); color: white; }.button-secondary { background: #f0eee7; color: var(--ink); }.button-secondary:hover { background: #e7e2d7; color: var(--ink); }
+.form-panel { max-width: 780px; padding: 28px; }.form-panel h1 { font: 2rem Georgia,serif; }.form-control,.form-select { border-color: #ded9ce; padding: 10px 12px; }.form-label { font-weight: 600; font-size: .85rem; }.empty-state { color: var(--muted); padding: 24px 0; }
+footer { background: #28251f; color: #eee7db; padding: 18px 0; font-size: .82rem; }footer span { color: #aaa297; margin-left: 12px; }
+@media (max-width:700px) { .page-shell { padding-top: 20px; }.hero-panel { padding: 27px 24px; }.hero-panel:after { right: -20px; opacity: .6; }.metric-grid { grid-template-columns: 1fr; gap: 10px; }.section-heading { align-items: flex-start; flex-direction: column; }.content-panel { padding: 18px; } }
